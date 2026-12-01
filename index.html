@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KIBO 教學影片｜檢視用</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #22262b; --muted: #6b7178;
+    --line: #e2ded5; --accent: #e8730c; --accent-ink: #ffffff; --stage: #14171a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181b; --card: #1f2226; --ink: #ecebe7; --muted: #9aa0a6;
+      --line: #30343a; --accent: #f08a2c; --accent-ink: #1a1206; --stage: #000; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 28px 0 8px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .book { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--card);
+    color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px var(--line); }
+  a.book:hover { box-shadow: 0 0 0 2px var(--accent); }
+  .cover { aspect-ratio: 16 / 9; background: var(--stage); display: grid; place-items: center; color: #8a9097; font-size: .95rem; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .info { padding: 12px 14px 14px; display: flex; align-items: center; gap: 10px; }
+  .info h2 { margin: 0; font-size: 1.15rem; flex: 1; }
+  .info small { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+  .go { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 6px 14px; font-size: .88rem; font-weight: 600; white-space: nowrap; }
+  .book.off { opacity: .6; }
+  .book.off .go { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 400; }
+  footer { margin-top: 32px; color: var(--muted); font-size: .8rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>KIBO AI 大冒險　教學影片</h1>
+    <p>可可老師版｜共四冊，每冊 20 課｜每一課只保留最新版本</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <footer>影片為網頁用 720p 壓縮版。暫時提供檢視用，請勿轉傳。</footer>
+</div>
+<script>
+fetch("books.json?t=" + Date.now()).then(r => r.json()).then(({ books }) => {
+  const grid = document.querySelector("#grid");
+  for (const [b, B] of Object.entries(books)) {
+    const ready = !!B.updated;
+    const el = document.createElement(ready ? "a" : "div");
+    el.className = "book" + (ready ? "" : " off");
+    if (ready) el.href = B.url;
+    const cover = ready ? `<img loading="lazy" src="${B.url}posters/${b.toLowerCase()}1-1.jpg" alt="">` : "製作中";
+    el.innerHTML = `<div class="cover">${cover}</div>
+      <div class="info"><h2>${b} 冊<small>${ready ? `${B.titles.length} 課｜${B.updated} 更新` : "製作中，完成後開放"}</small></h2>
+      <span class="go">${ready ? "進入 ▶" : "製作中"}</span></div>`;
+    grid.appendChild(el);
+  }
+}).catch(() => { document.querySelector("#grid").textContent = "資料載入失敗，請重新整理。"; });
+</script>
+</body>
+</html>
