@@ -54,7 +54,7 @@ fetch("books.json?t=" + Date.now()).then(r => r.json()).then(({ books }) => {
     const el = document.createElement(ready ? "a" : "div");
     el.className = "book" + (ready ? "" : " off");
     if (ready) el.href = B.url;
-    const cover = ready ? `<img loading="lazy" src="${B.url}posters/${b.toLowerCase()}1-1.jpg" alt="">` : "製作中";
+    const cover = ready ? `<img src="${B.url}posters/${b.toLowerCase()}1-1.jpg" alt="">` : "製作中";
     el.innerHTML = `<div class="cover">${cover}</div>
       <div class="info"><h2>${b} 冊<small>${ready ? `${B.titles.length} 課｜${B.updated} 更新` : "製作中，完成後開放"}</small></h2>
       <span class="go">${ready ? "進入 ▶" : "製作中"}</span></div>`;
